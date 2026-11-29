@@ -39,13 +39,17 @@ def make(bg, lines, out, char, expr="shock", side="right", accent=(255, 60, 50),
     d = ImageDraw.Draw(im)
     tx = 60 if side == "right" else TW - 60; anchor = "lm" if side == "right" else "rm"
     maxw = 620; y = TH / 2 - (len(lines) - 1) * 80
-    for i, (text, col) in enumerate(lines):
-        size = 170
-        f = ImageFont.truetype(FONT, size)
-        while f.getlength(text) > maxw: size -= 6; f = ImageFont.truetype(FONT, size)
+    sizes = []                                             # each line as big as fits; spacing from real sizes
+    for t, _ in lines:
+        sz = 170
+        while ImageFont.truetype(FONT, sz).getlength(t) > maxw: sz -= 6
+        sizes.append(sz)
+    y = TH / 2 - sum(sz * 1.08 for sz in sizes) / 2 + sizes[0] * 0.54
+    for k, ((text, col), sz) in enumerate(zip(lines, sizes)):
+        f = ImageFont.truetype(FONT, sz)
         d.text((tx + 8, y + 8), text, font=f, anchor=anchor, fill=(0, 0, 0))
         d.text((tx, y), text, font=f, anchor=anchor, fill=col, stroke_width=10, stroke_fill=(0, 0, 0))
-        y += size * 1.0
+        if k + 1 < len(sizes): y += (sz + sizes[k + 1]) / 2 * 1.08   # centre-to-centre step
     im.save(out, quality=92); return out
 
 if __name__ == "__main__":

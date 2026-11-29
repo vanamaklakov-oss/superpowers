@@ -84,7 +84,7 @@ CAST = {
     "designer": Character(hat="none", coat=(240, 240, 245), trim=(40, 40, 50), tie=(240, 120, 40), hair=(30, 30, 30)),
     "adman": Character(hat="none", coat=(30, 40, 90), trim=(230, 200, 90), tie=(200, 40, 40), hair=(200, 170, 90)),
     "einstein": Character(hat="none", coat=(110, 100, 90), trim=(220, 210, 190), tie=(110, 100, 90), hair=(235, 235, 235), mustache=True),
-    "smith": Character(hat="peaked", hat_color=(20, 25, 50), coat=(25, 30, 60), trim=(230, 190, 80), tie=(240, 240, 240), hair=(235, 235, 235), beard=(235, 235, 235)),
+    "smith": Character(hat="peaked", hat_color=(20, 25, 50), coat=(25, 30, 60), trim=(230, 190, 80), tie=(240, 240, 240), hair=(170, 170, 175), beard=(170, 170, 175)),
     "lookout": Character(hat="cap", hat_color=(30, 30, 40), coat=(40, 45, 70), trim=(220, 220, 220), tie=(40, 45, 70), hair=(150, 100, 50)),
     "radio": Character(hat="none", coat=(30, 35, 60), trim=(230, 190, 80), tie=(30, 35, 60), hair=(60, 45, 30)),
     "lady": Character(hat="bowler", hat_color=(150, 40, 80), coat=(180, 60, 100), trim=(250, 230, 200), tie=(180, 60, 100), hair=(120, 70, 40)),

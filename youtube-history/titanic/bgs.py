@@ -1,15 +1,15 @@
 PROMPTS = {
- "port": "huge four-funnelled ocean liner docked at a busy 1912 harbour, morning light, flags, no people, no text, no letters",
+ "port": "huge four-funnelled ocean liner seen from far away across the water at a misty 1912 harbour at sunrise, plain dark hull without any name, no letters",
  "ocean": "giant four-funnelled ocean liner sailing on a calm dark Atlantic ocean under a starry night sky, no text",
  "deck": "empty wooden promenade deck of a 1912 ocean liner at night, lifeboats on davits, lamps, stars, no people",
  "salon": "luxurious 1912 ocean liner grand staircase with a glass dome, chandeliers, polished wood, no people",
  "radio": "small 1912 ship wireless radio room with telegraph equipment, headphones, papers, lamp, no people, no text",
  "nest": "view from a ship crow's nest at night over a dark calm ocean, faint iceberg silhouette ahead, stars, no people",
  "iceberg": "huge dark iceberg rising from a flat calm black ocean at night, stars, cold mist",
- "bridge": "1912 ship bridge interior with a large wooden wheel, brass telegraph and windows to the night sea, no people, no text",
+ "bridge": "dark 1912 ship wheelhouse at night, big wooden steering wheel in the foreground, windows to the starry sea, plain wooden walls, no signs, no plaques, no letters",
  "engine": "1912 steamship boiler room with furnaces, coal and pipes, flooding with seawater, no people",
  "boats": "small wooden lifeboats rowing on a black calm ocean at night, distant ship lights, stars, no faces",
- "dawn": "cold dawn over a calm ocean with floating ice, a rescue steamship on the horizon, pink sky",
+ "dawn": "cold pink dawn over a calm ocean with floating ice, a small distant steamship silhouette on the horizon, no letters",
  "deep": "giant rusted bow of a shipwreck on the dark deep ocean floor lit by a submarine searchlight",
  "office": "1912 government inquiry hall with wooden benches and tall windows, nobody, no text",
 }

@@ -101,7 +101,7 @@ subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', *ins, '-filter
 if os.environ.get('AUDIO_ONLY'):   # re-mix sound only, keep the rendered picture
     o = f'/home/user/gta6_{name}_ru.mp4'; subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', o, '-i', 'mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', o + '.tmp.mp4'], check=True)
     os.replace(o + '.tmp.mp4', o); print('audio', o); sys.exit()
-vf = "drawbox=x=0:y=0:w=1080:h=560:color=black@0.25:t=fill,eq=saturation=1.12:contrast=1.04,subtitles=titles.ass"
+vf = "tpad=stop_mode=clone:stop_duration=4,drawbox=x=0:y=0:w=1080:h=560:color=black@0.25:t=fill,eq=saturation=1.12:contrast=1.04,subtitles=titles.ass"
 out = f'/home/user/gta6_{name}_ru.mp4'
 subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', 'joined.mp4', '-i', 'mix.wav', '-vf', vf, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-maxrate', '6M', '-bufsize', '12M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True)
 print('done', out, round(TOT, 1), 's')

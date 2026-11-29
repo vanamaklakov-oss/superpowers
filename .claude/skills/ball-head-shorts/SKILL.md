@@ -49,3 +49,5 @@ Titles that worked on Russian channels: "Самая гениальная лов�
 - **Before making any video, first propose options and wait for the user's choice**: 3–5 topic ideas (with the hook
   line for each), voice options (Microsoft Dmitry/Svetlana — online, may be rate-limited; Piper offline voices),
   and visual styles. Only start production after the user picks.
+- User preference: **no boom/gong sound at the start** (`BOOM = False` in script.py; the hook title stays) and
+  **lively characters** (`LIVELY = True`: gestures while talking, sway, hops, slide-ins).

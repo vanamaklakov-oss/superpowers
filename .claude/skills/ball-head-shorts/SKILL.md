@@ -40,3 +40,9 @@ Titles that worked on Russian channels: "Самая гениальная лов�
 3. Characters: our own ball-head rig drawn in code (youtube-history/ballhead/rig.py), composited over the
    clips with idle bob, blink, brow/mouth poses, rage fill, steam, sweat; same costume per character.
 4. Narration ru-RU-DmitryNeural at +18 % (fast, like the reference), one-word captions, no music unless asked.
+
+## Long-form (user preferences)
+- Long videos are **horizontal 16:9**: build with `LANDSCAPE=1` (backgrounds via `LANDSCAPE=1 python3 ballhead/genbgs.py <dir>` into `bgs_land/`).
+- **One continuous story — no chapters**: no "Глава N" lines, no chapter title signs; smooth transitions instead.
+- Keep the opening hook (scene 0 with `hook=`), slower voice (`RATE=10, PITCH=2` in tts.py, 6 s pause between lines),
+  send a light 720p copy (~30–45 MB) plus 3 thumbnail variants (`ballhead/thumb.py`), title/description/tags.

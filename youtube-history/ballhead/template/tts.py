@@ -9,13 +9,13 @@ HERE = os.path.dirname(os.path.abspath(__file__)); VO = f"{HERE}/vo"; os.makedir
 VOICE, RATE, PITCH = "ru-RU-DmitryNeural", 22, 4   # lively: rate +14%, pitch +6Hz
 
 def say(text, out):
-    tries = [(RATE + dr, PITCH + dp) for dr, dp in [(0, 0), (1, 0), (-1, 1), (2, -1), (0, 2), (-2, 0), (3, 1), (1, 2), (-3, -1), (4, 0), (2, 3), (-4, 2), (5, -2), (0, -3), (6, 1), (-5, 0)]]
+    tries = [(0, 0)] * 16          # prosody is applied locally (atempo): the service now refuses rate/pitch tags
     variants = [text, text.rstrip(".!?…"), text.rstrip(".!?…") + "!"]   # the service sometimes refuses a form; vary it
     for k, (r, p) in enumerate(tries * 2):
         t = variants[k % len(variants)]
         if k >= len(tries): time.sleep(4)                                    # second pass: give the service time
         async def go():
-            com = edge_tts.Communicate(t, voice=VOICE, rate=f"{r:+d}%", pitch=f"{p:+d}Hz", boundary="WordBoundary"); ws = []
+            com = edge_tts.Communicate(t, voice=VOICE, boundary="WordBoundary"); ws = []
             with open(out, "wb") as f:
                 async for ch in com.stream():
                     if ch["type"] == "audio": f.write(ch["data"])
@@ -23,7 +23,13 @@ def say(text, out):
             return ws
         try:
             ws = asyncio.run(go())
-            if ws and os.path.getsize(out) > 2000: return ws
+            if ws and os.path.getsize(out) > 2000:
+                k_ = 1 + RATE / 100                                    # speed up by RATE % without changing pitch
+                if abs(k_ - 1) > 0.001:
+                    tmp = out + ".tmp.mp3"; os.replace(out, tmp)
+                    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", tmp, "-filter:a", f"atempo={k_}", "-b:a", "96k", out], check=True); os.remove(tmp)
+                    ws = [{**w, "s": w["s"] / k_, "d": w["d"] / k_} for w in ws]
+                return ws
         except Exception as e: print("retry", r, p, file=sys.stderr); time.sleep(1.5)
     raise RuntimeError(f"tts failed: {text}")
 

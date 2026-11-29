@@ -623,6 +623,14 @@ def sc_yard(r, t):
             fx = x + 60 + i * 55
             if fx < W: d.ellipse([fx, 1330 + (i % 2) * 30, fx + 34, 1350 + (i % 2) * 30], fill=(80, 110, 150, int(200 * a)))
         im.alpha_composite(fade(cached("mok", lambda: mokraya(620)).copy(), a), (int(x - 170), 760))
+    if p.get("lantern"):
+        d = ImageDraw.Draw(im); d.rectangle([620, 1500, 700, 1600], fill=(60, 50, 40), outline=OUTL, width=5); d.rectangle([635, 1515, 685, 1585], fill=(255, 200, 100))
+        im.alpha_composite(glow_layer(660, 1550, 260, 200, (255, 180, 80), int(110 + 30 * math.sin(lt * 9)))); d = ImageDraw.Draw(im)
+    if p.get("trail") is not None:
+        ta = appear(t, wt(r, p["trail"]), 2.5); d = ImageDraw.Draw(im)
+        for i in range(int(14 * ta)):
+            fx = W - 40 - i * 60; fy = 1700 - i * 34 + (i % 2) * 26
+            if fx > bx_ if (bx_ := 380) else True: d.ellipse([fx, fy, fx + 30, fy + 48], fill=(70, 100, 140, 220)); d.ellipse([fx + 4, fy - 22, fx + 26, fy - 6], fill=(70, 100, 140, 220))
     sn = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sn)
     for i in range(90):
         sx = (i * 113 + lt * 25 * (1 + i % 3)) % W; sy = (i * 197 + lt * 110 * (1 + i % 2)) % H; sd.ellipse([sx, sy, sx + 7, sy + 7], fill=(240, 244, 255, 200))

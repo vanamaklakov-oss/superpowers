@@ -6,7 +6,10 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f"{HERE}/../ballhead")
 from rig import draw, Character
-from script import SCENES
+import script as _S
+SCENES = _S.SCENES
+BOOM = getattr(_S, "BOOM", True)          # script can set BOOM = False: no impact sound at the start
+LIVELY = getattr(_S, "LIVELY", True)      # extra character motion (gestures, sway, hops, entrances)
 
 LAND = os.environ.get("LANDSCAPE") == "1"            # 16:9 long-form mode (scripts keep their 9:16 coordinates)
 W, H, FPS, SR, GAP = (1920, 1080, 30, 48000, 0.08) if LAND else (1080, 1920, 30, 48000, 0.08)
@@ -129,7 +132,7 @@ def boom(L_s=1.8, f0=85, f1=32, gain=0.9):
 def mix():
     n = len(VOICE); out = VOICE * 1.25
     hooks = [sh for sh in SHOTS if sh.get("hook")]
-    if hooks:                                                # opening impact under the hook line, and a smaller one into the story
+    if hooks and BOOM:                                       # opening impact under the hook line, and a smaller one into the story
         b = boom(); out[: min(n, len(b))] += b[: n]
         e = int(hooks[-1]["b"] * SR) - int(0.05 * SR); b2 = boom(1.0, 70, 40, 0.45)
         if 0 < e < n - len(b2): out[e:e + len(b2)] += b2
@@ -281,6 +284,23 @@ def frame(t):
         seed = hash((who, i)) % 97
         p.setdefault("blink", 1.0 if ((t * FPS + seed * 7) % 95) < 3 else 0.0)
         p["bob"] = p.get("bob", 0) + math.sin(t * 4 + seed) * 5 * K
+        if LIVELY:                                         # make characters move: sway, gestures, hops, entrances
+            ex = pose.get("expr", "neutral"); ph = seed * 0.7
+            al, ar = p.get("arm_l", 6), p.get("arm_r", 6)
+            sway = 10 if ex in ("neutral", "smug", "worried") else 6
+            al += math.sin(t * 2.3 + ph) * sway; ar += math.sin(t * 2.1 + ph + 1.3) * sway
+            if pose.get("talk") or ex == "talk":            # talking: arms gesture with the voice
+                g = 18 + 40 * talk_lvl; ar += abs(math.sin(t * 5.5 + ph)) * g; al += abs(math.sin(t * 4.7 + ph + 2)) * g * 0.6
+            if ex == "happy": p["bob"] -= abs(math.sin(t * 7 + ph)) * 22 * K; al += 10; ar += 10
+            if ex == "shock" and lt < 0.35: p["bob"] -= math.sin(lt / 0.35 * math.pi) * 45 * K
+            if ex == "angry": x += math.sin(t * 40 + ph) * 4 * K; ar += abs(math.sin(t * 9)) * 25
+            if ex == "worried": p["lean"] = p.get("lean", 0) + math.sin(t * 1.6 + ph) * 3
+            p["arm_l"], p["arm_r"] = al, ar
+            p["lean"] = p.get("lean", 0) + math.sin(t * 1.3 + ph) * 2.5
+            if len(sh["cast"]) > 1: p.setdefault("look", -1.0 if x > W / 2 else 1.0)   # look at each other
+            else: p.setdefault("look", math.sin(t * 0.9 + ph) * 0.6)
+            if lt < 0.3 and sh is not SHOTS[0]:               # slide in at the start of a shot
+                e = 1 - (1 - lt / 0.3) ** 3; x += (1 - e) * (120 if i % 2 else -120) * K
         if "rage" in p: p["rage"] = min(p["rage"], lt / 0.35 * p["rage"])
         p["t"] = t
         hgt = CHH; ci = draw(CAST[who], height=hgt, **p)
@@ -309,7 +329,7 @@ def main():
     os.makedirs(f"{HERE}/out", exist_ok=True); audio = mix(); out = f"{HERE}/out/{os.path.basename(HERE)}{'_16x9' if LAND else ''}.mp4"
     ff = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", audio,
                            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", out], stdin=subprocess.PIPE)
-    for f in range(int(TOTAL * FPS)):
+    for f in range(int(min(TOTAL, float(os.environ.get("PREVIEW", "1e9"))) * FPS)):   # PREVIEW=20 renders the first 20 s
         im = frame(f / FPS); fade = min(1, (TOTAL - f / FPS) / 0.4)
         if fade < 1: im = Image.blend(Image.new("RGB", (W, H)), im, max(0, fade))
         ff.stdin.write(im.tobytes())

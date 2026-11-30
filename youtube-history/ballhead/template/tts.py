@@ -38,7 +38,15 @@ def dur(f): return float(subprocess.check_output(["ffprobe", "-v", "error", "-sh
 for n, text, *_ in SCENES:
     out = f"{VO}/{n:02d}.mp3"
     if os.path.exists(out + ".json") and json.load(open(out + ".json")).get("text") == text: continue
-    parts = [s for s in re.split(r"(?<=[.!?])\s+", text) if s]; files, words, t = [], [], 0.0
+    parts = []                                             # short requests fail less often: split long sentences at commas
+    for s in [s for s in re.split(r"(?<=[.!?])\s+", text) if s]:
+        if len(s) <= 60: parts.append(s); continue
+        cur = ""
+        for piece in re.split(r"(?<=[,:;—])\s+", s):
+            if cur and len(cur) + len(piece) > 60: parts.append(cur); cur = piece
+            else: cur = (cur + " " + piece).strip()
+        if cur: parts.append(cur)
+    files, words, t = [], [], 0.0
     for i, s in enumerate(parts):
         pf = f"{VO}/{n:02d}.p{i}.mp3"; ws = say(s, pf); files.append(pf)
         words += [{**w, "s": w["s"] + t} for w in ws]; t += dur(pf)

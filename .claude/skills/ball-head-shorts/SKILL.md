@@ -46,3 +46,8 @@ Titles that worked on Russian channels: "Самая гениальная лов�
 - **One continuous story — no chapters**: no "Глава N" lines, no chapter title signs; smooth transitions instead.
 - Keep the opening hook (scene 0 with `hook=`), slower voice (`RATE=10, PITCH=2` in tts.py, 6 s pause between lines),
   send a light 720p copy (~30–45 MB) plus 3 thumbnail variants (`ballhead/thumb.py`), title/description/tags.
+- **Before making any video, first propose options and wait for the user's choice**: 3–5 topic ideas (with the hook
+  line for each), voice options (Microsoft Dmitry/Svetlana — online, may be rate-limited; Piper offline voices),
+  and visual styles. Only start production after the user picks.
+- User preference: **no boom/gong sound at the start** (`BOOM = False` in script.py; the hook title stays) and
+  **lively characters** (`LIVELY = True`: gestures while talking, sway, hops, slide-ins).

@@ -7,6 +7,7 @@ sys.path.insert(0, '/home/user/bd'); import build
 name = sys.argv[1]; C = importlib.import_module(f'cfg_{name}')
 D0 = f'/home/user/viral/{name}'; os.makedirs(D0, exist_ok=True); os.chdir(D0)
 M = '/home/user/stream/material'; IMG = '/home/user/viral/img'
+IMG = getattr(C, 'IMGDIR', IMG); PUB = getattr(C, 'PUB', 'Rockstar Games')
 BOX = {'TY': (880, 780), 'XC': (340, 1190), 'FULL': (0, 1920)}
 FPS, PAUSE = 30, 0.35
 lines = C.LINES
@@ -32,11 +33,11 @@ for i, shots in enumerate(C.SHOTS):
             inp = ['-ss', f[2], '-i', f'{M}/{f[1]}.mp4']; who = 'tyrone' if '_ty_' in f[1] or f[3] == 'TY' else 'xcoldcut'; credits.append((cuts[j] / FPS, cuts[j + 1] / FPS, f'кадры: @{who}'))
         elif f[0] == 'V':
             vf = f"scale=1920:1080:flags=lanczos,zoompan=z='1.0+0.05*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1920x1080:fps={FPS},unsharp=5:5:0.5,setsar=1,format=yuv420p"
-            inp = ['-ss', f[2], '-i', f'/home/user/viral/src/{f[1]}']; credits.append((cuts[j] / FPS, cuts[j + 1] / FPS, 'кадры: трейлер Rockstar Games'))
+            inp = ['-ss', f[2], '-i', f'/home/user/viral/src/{f[1]}']; credits.append((cuts[j] / FPS, cuts[j + 1] / FPS, f'кадры: трейлер {PUB}'))
         else:
             x = f"(iw-1920)*{'t/' + str(d) if k % 2 == 0 else '(1-t/' + str(d) + ')'}"
             vf = f"scale=2200:-2:flags=lanczos,crop=1920:1080:x='{x}':y='(ih-1080)/2',setsar=1,fps={FPS},format=yuv420p"
-            inp = ['-loop', '1', '-framerate', str(FPS), '-i', f'{IMG}/{f[1]}.jpg']; credits.append((cuts[j] / FPS, cuts[j + 1] / FPS, 'скриншоты: Rockstar Games'))
+            inp = ['-loop', '1', '-framerate', str(FPS), '-i', f'{IMG}/{f[1]}.jpg']; credits.append((cuts[j] / FPS, cuts[j + 1] / FPS, f'скриншоты: {PUB}'))
         if not os.environ.get('AUDIO_ONLY'): subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', *inp, '-t', f'{d:.3f}', '-filter_complex', vf, '-frames:v', str(n), '-r', str(FPS), '-an', '-c:v', 'libx264', '-crf', '17', '-preset', 'fast', out], check=True)
         parts.append(out); k += 1
 open('shots.txt', 'w').write(''.join(f"file '{p}'\n" for p in parts))
@@ -103,7 +104,7 @@ if os.environ.get('AUDIO_ONLY'):   # re-mix sound only, keep the rendered pictur
     o = f'/home/user/gta6_{name}_ru.mp4'; subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', o, '-i', 'mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', o + '.tmp.mp4'], check=True)
     os.replace(o + '.tmp.mp4', o); print('audio', o); sys.exit()
 vf = "tpad=stop_mode=clone:stop_duration=4,drawbox=x=0:y=820:w=1920:h=260:color=black@0.22:t=fill,eq=saturation=1.1:contrast=1.04,subtitles=titles.ass"
-out = f'/home/user/gta6_{name}_h_ru.mp4'
+out = getattr(C, 'OUT', f'/home/user/gta6_{name}_h_ru.mp4')
 open(f'/home/user/viral/{name}_chapters.txt', 'w').write(''.join(f"{int(starts[i] // 60)}:{int(starts[i] % 60):02d} {C.TITLES[i][0].replace('|', ' ')}\n" for i in range(len(lines)) if C.TITLES[i]))
 subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', 'joined.mp4', '-i', 'mix.wav', '-vf', vf, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-maxrate', '10M', '-bufsize', '20M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True)
 print('done', out, round(TOT, 1), 's')

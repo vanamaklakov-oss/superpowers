@@ -4,7 +4,7 @@ PROMPTS = {
  "hall": "inside a nuclear reactor hall with a large circular floor of square metal caps over the reactor core, industrial lights, nobody",
  "fire": "nuclear power plant building destroyed by an explosion at night, glowing fire and smoke on the roof, ruins, no text",
  "pripyat": "1980s Soviet town with white apartment blocks, wide boulevard and green trees on a sunny spring day, nobody, no signs, no text",
- "buses": "long column of 1980s buses on an empty road leading out of a town, spring day, nobody visible, no text",
+ "buses": "long column of plain yellow 1980s buses seen from far away on an empty country road through a spring forest, blank windshields, no route signs, no text, no letters",
  "sweden": "modern nuclear power plant on a rocky Scandinavian coast by the sea, pine trees, cloudy sky, no text",
  "roof": "damaged reactor roof covered in black graphite debris, broken concrete, grey sky, nobody",
  "ghost": "abandoned overgrown town with empty apartment blocks, trees growing through the streets and a rusty Ferris wheel, nobody, no text",

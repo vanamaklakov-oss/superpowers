@@ -6,7 +6,7 @@ from script import SCENES
 
 c._SSL_CTX = ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
 HERE = os.path.dirname(os.path.abspath(__file__)); VO = f"{HERE}/vo"; os.makedirs(VO, exist_ok=True)
-VOICE, RATE, PITCH = "ru-RU-DmitryNeural", 10, 2   # lively: rate +14%, pitch +6Hz
+VOICE, RATE, PITCH = "fr-FR-RemyMultilingualNeural", 8, 0   # user-chosen voice (multilingual Remy)
 
 def say(text, out):
     tries = [(0, 0)] * 16          # prosody is applied locally (atempo): the service now refuses rate/pitch tags

@@ -1,4 +1,4 @@
-"""Narrate each scene with ru-RU-DmitryNeural, sentence by sentence, keeping word timings.
+"""Narrate each scene with the chosen voice, sentence by sentence, keeping word timings.
 Output: vo/NN.mp3 + vo/NN.json (words with start/duration, seconds)."""
 import asyncio, ssl, json, os, re, subprocess, sys, time
 import edge_tts, edge_tts.communicate as c
@@ -6,7 +6,7 @@ from script import SCENES
 
 c._SSL_CTX = ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
 HERE = os.path.dirname(os.path.abspath(__file__)); VO = f"{HERE}/vo"; os.makedirs(VO, exist_ok=True)
-VOICE, RATE, PITCH = "fr-FR-RemyMultilingualNeural", 8, 0   # user-chosen voice (multilingual Remy)
+VOICE, RATE, PITCH = "en-AU-WilliamMultilingualNeural", 8, 0   # user-chosen voice (William)
 
 def say(text, out):
     tries = [(0, 0)] * 16          # prosody is applied locally (atempo): the service now refuses rate/pitch tags
